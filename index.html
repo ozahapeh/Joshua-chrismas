@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Christmas</title>
+    <style>
+        :root{
+            --bg1:#0b1226;
+            --bg2:#05243a;
+            --accent:#ffde59;
+            --card:#081829cc;
+            --glass:rgba(255,255,255,0.06);
+        }
+
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 60%);
+            color:#fff;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            overflow:hidden;
+        }
+
+        /* Center panel */
+        .stage{
+            position:relative;
+            height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:2rem;
+            text-align:center;
+        }
+
+        .card{
+            width:min(880px,94vw);
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            border-radius:18px;
+            padding:2rem;
+            backdrop-filter: blur(6px) saturate(120%);
+            box-shadow: 0 10px 30px rgba(2,8,23,0.6);
+            border:1px solid rgba(255,255,255,0.04);
+        }
+
+        h1{
+            margin:0 0 .25rem;
+            font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+            letter-spacing:0.02em;
+        }
+
+        p.lead{
+            margin:.25rem 0 1.25rem;
+            color: #d6e9ffcc;
+            font-size:1rem;
+        }
+
+        /* Simple decorative lights */
+        .lights{
+            display:flex;
+            justify-content:center;
+            gap:.75rem;
+            margin-bottom:1rem;
+        }
+        .bulb{
+            width:14px;height:14px;border-radius:50%;
+            box-shadow:0 4px 10px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(0,0,0,0.3);
+            animation: glow 1.8s linear infinite;
+        }
+        .bulb:nth-child(1){ background:#ff4757; animation-delay:0s }
+        .bulb:nth-child(2){ background:#ffb86b; animation-delay:.18s }
+        .bulb:nth-child(3){ background:#ffd166; animation-delay:.36s }
+        .bulb:nth-child(4){ background:#7ee7c0; animation-delay:.54s }
+        @keyframes glow{
+            0%,100%{filter:brightness(0.85) saturate(1)}
+            50%{filter:brightness(1.55) saturate(1.15)}
+        }
+
+        /* Tree area */
+        .scene{
+            display:flex;
+            gap:2rem;
+            align-items:center;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .tree{
+            width:220px;
+            max-width:40vw;
+            display:block;
+            filter:drop-shadow(0 8px 22px rgba(2,8,23,0.6));
+        }
+
+        .message{
+            max-width:380px;
+            text-align:left;
+        }
+        .message p{
+            margin:.5rem 0 0;
+            color:#dbeeff;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:1rem;
+            padding:.6rem .9rem;
+            background:linear-gradient(180deg,var(--accent), #ffb84d);
+            color:#10202b;
+            border-radius:10px;
+            font-weight:600;
+            text-decoration:none;
+            box-shadow: 0 6px 18px rgba(255,190,70,0.18);
+        }
+
+        /* Snowflakes - injected by JS */
+        .snowflake{
+            position:fixed;
+            top:-40px;
+            z-index:60;
+            pointer-events:none;
+            color: #ffffffcc;
+            user-select:none;
+            will-change: transform, opacity;
+            filter:drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+            text-shadow:0 1px 0 rgba(255,255,255,0.04);
+            font-size:18px;
+            animation-name: fall, sway;
+            animation-timing-function: linear;
+        }
+        @keyframes fall{
+            to{transform: translateY(115vh)}
+        }
+        @keyframes sway{
+            0%{transform: translateY(0) translateX(0) rotate(0deg)}
+            50%{transform: translateY(50vh) translateX(18px) rotate(25deg)}
+            100%{transform: translateY(115vh) translateX(-6px) rotate(45deg)}
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce){
+            .snowflake{animation:none; display:none}
+            .bulb{animation:none}
+        }
+
+        /* Footer tiny credit */
+        .credit{
+            font-size:.75rem;
+            color:#bcdcff88;
+            margin-top:1rem;
+        }
+
+        @media (max-width:520px){
+            .scene{gap:1rem}
+            .card{padding:1.25rem}
+            .message{text-align:center}
+        }
+    </style>
+</head>
+<body>
+    <div class="stage" role="main">
+        <div class="card" aria-label="Christmas greeting">
+            <div class="lights" aria-hidden="true">
+                <span class="bulb"></span>
+                <span class="bulb"></span>
+                <span class="bulb"></span>
+                <span class="bulb"></span>
+            </div>
+
+            <h1>Merry Christmas</h1>
+            <p class="lead">Warm wishes for a joyful holiday season and a happy new year.</p>
+
+            <div class="scene">
+                <!-- Simple Christmas tree SVG -->
+                <svg class="tree" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0" stop-color="#49b064" />
+                            <stop offset="1" stop-color="#0e6b39" />
+                        </linearGradient>
+                        <filter id="s" x="-50%" y="-50%" width="200%" height="200%">
+                            <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#06321a" flood-opacity="0.55"/>
+                        </filter>
+                    </defs>
+
+                    <g transform="translate(100,20)" filter="url(#s)">
+                        <polygon points="0,0 -90,95 -18,95 -118,190 -30,190 -140,300 0,230 140,300 30,190 118,190 18,95 90,95" fill="url(#g1)"/>
+                        <rect x="-18" y="96" width="36" height="70" rx="6" fill="#6f3e1c"/>
+                        <!-- ornaments -->
+                        <circle cx="-50" cy="70" r="7" fill="#ff4757"/>
+                        <circle cx="54" cy="55" r="6" fill="#ffd166"/>
+                        <circle cx="-10" cy="30" r="6" fill="#7ee7c0"/>
+                        <circle cx="22" cy="110" r="5" fill="#9bf"/>
+                        <circle cx="-72" cy="140" r="5" fill="#ffb86b"/>
+                        <!-- star -->
+                        <polygon points="0,-24 6,-2 24,-2 9,8 15,28 0,14 -15,28 -9,8 -24,-2 -6,-2" fill="#ffde59"/>
+                    </g>
+                </svg>
+
+                <div class="message">
+                    <strong>Season's Greetings</strong>
+                    <p>May your days be filled with peace, hope, and joy. Enjoy every moment with family and friends.</p>
+                    <a class="btn" href="#" id="toggleSnow">Toggle Snow</a>
+                    <div class="credit" aria-hidden="true">Built with a little holiday cheer</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Christmas snow effect
+        (function(){
+            const NUM = 36;
+            const snowflakes = [];
+            const container = document.body;
+            let enabled = true;
+
+            function prefersReducedMotion(){
+                return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            }
+
+            if(prefersReducedMotion()) return; // respect user setting
+
+            function createFlake(i){
+                const el = document.createElement('div');
+                el.className = 'snowflake';
+                el.textContent = '❄';
+                const size = Math.random()*18 + 8; // 8 - 26px
+                const left = Math.random()*100;
+                const delay = Math.random()*-20;
+                const dur = Math.random()*12 + 8; // 8 - 20s
+                const opacity = Math.random()*0.6 + 0.35;
+                el.style.fontSize = size + 'px';
+                el.style.left = left + 'vw';
+                el.style.opacity = opacity;
+                el.style.animationDuration = dur + 's, ' + (dur*1.05) + 's';
+                el.style.animationDelay = delay + 's';
+                container.appendChild(el);
+                return el;
+            }
+
+            for(let i=0;i<NUM;i++){
+                snowflakes.push(createFlake(i));
+            }
+
+            // Toggle snow button
+            document.getElementById('toggleSnow').addEventListener('click', function(e){
+                e.preventDefault();
+                enabled = !enabled;
+                if(!enabled){
+                    snowflakes.forEach(f => f.style.display = 'none');
+                    this.textContent = 'Show Snow';
+                } else {
+                    snowflakes.forEach(f => f.style.display = '');
+                    this.textContent = 'Toggle Snow';
+                }
+            });
+
+            // Reposition on resize for better spread
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    snowflakes.forEach(f => f.style.left = (Math.random()*100) + 'vw');
+                }, 150);
+            });
+        })();
+    </script>
+</body>
+</html>
